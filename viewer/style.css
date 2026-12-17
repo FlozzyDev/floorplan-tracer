@@ -1,0 +1,88 @@
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: system-ui, sans-serif;
+  color: #1c1c1c;
+  background: #f4f4f2;
+}
+
+header { padding: 16px 24px 0; }
+h1 { margin: 0; font-size: 22px; }
+h2 { margin: 0 0 8px; font-size: 15px; }
+header p, .hint { margin: 4px 0 0; color: #555; font-size: 14px; }
+
+main {
+  display: flex;
+  gap: 24px;
+  padding: 16px 24px 24px;
+  align-items: flex-start;
+}
+
+aside { width: 180px; flex-shrink: 0; }
+section { flex: 1; min-width: 0; max-width: 1000px; }
+
+.add {
+  display: block;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  border: 1px dashed #999;
+  border-radius: 5px;
+  background: white;
+  text-align: center;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+#gallery button {
+  display: block;
+  width: 100%;
+  margin-bottom: 10px;
+  padding: 6px;
+  background: white;
+  border: 2px solid #ccc;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 13px;
+}
+#gallery button.chosen { border-color: #1a5fd0; background: white; color: inherit; }
+#gallery img { display: block; width: 100%; margin-bottom: 4px; }
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+.views { display: flex; gap: 4px; margin-left: 8px; }
+
+button, select {
+  font: inherit;
+  padding: 6px 10px;
+  border: 1px solid #999;
+  border-radius: 5px;
+  background: white;
+  cursor: pointer;
+}
+button:disabled { color: #aaa; border-color: #ddd; cursor: default; }
+button.chosen { background: #1a5fd0; border-color: #1a5fd0; color: white; }
+#trace { background: #1a5fd0; border-color: #1a5fd0; color: white; font-weight: 600; }
+#trace:disabled { background: #b7c8e6; border-color: #b7c8e6; }
+
+canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: white;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  touch-action: none;
+}
+
+#status { margin: 8px 0; font-size: 14px; min-height: 20px; }
+#status.warning { color: #a34a00; }
+/* Keep the row's space when it is hidden, so the canvas does not jump. */
+#wall-tools { min-height: 36px; }
+#wall-tools[hidden] { display: flex; visibility: hidden; }

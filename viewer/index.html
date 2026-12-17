@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>floorplan-tracer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>floorplan-tracer</h1>
+    <p>Pick a floor plan, trace it, then fix the walls by hand, or draw them yourself. Press Save to keep your walls with the plan.</p>
+  </header>
+
+  <main>
+    <aside>
+      <h2>Floor plans</h2>
+      <label class="add">Add a picture
+        <input type="file" id="add-plan" accept="image/png,image/jpeg" hidden>
+      </label>
+      <div id="gallery"></div>
+    </aside>
+
+    <section>
+      <div class="toolbar">
+        <label>Cleaning
+          <select id="model"></select>
+        </label>
+        <button id="trace" disabled>Trace</button>
+        <span class="views" id="views">
+          <button data-view="original">Original</button>
+          <button data-view="cleaned" disabled>Cleaned</button>
+          <button data-view="skeleton" disabled>Skeleton</button>
+          <button data-view="walls" disabled>Walls</button>
+        </span>
+        <button id="save" disabled>Save</button>
+        <button id="download" disabled>Download JSON</button>
+      </div>
+
+      <p id="status">Choose a floor plan, or add your own picture, to begin.</p>
+
+      <div class="toolbar" id="wall-tools" hidden>
+        <button id="draw-wall">Draw wall</button>
+        <button id="undo" disabled>Undo</button>
+        <span id="wall-info"></span>
+        <button id="switch-type" hidden>Switch exterior / interior</button>
+        <button id="delete" hidden>Delete</button>
+      </div>
+
+      <canvas id="canvas" width="900" height="600"></canvas>
+      <p class="hint">In the Walls view: drag a green dot to move a corner; drop it on another dot to merge the two. Click a corner or a wall to select it, then Delete removes it. Draw wall adds walls by hand. Ctrl+Z undoes.</p>
+    </section>
+  </main>
+
+  <script src="viewer.js"></script>
+</body>
+</html>

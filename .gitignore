@@ -1,0 +1,18 @@
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+cache/
+
+# plans/ holds your own pictures and saved walls, which stay on your machine.
+# Only the three example plans are part of the project.
+plans/*
+!plans/draw_plans.py
+!plans/apartment.png
+!plans/office.png
+!plans/fp_6.png
+!plans/cleaned/
+plans/cleaned/*
+!plans/cleaned/apartment.png
+!plans/cleaned/office.png
+!plans/cleaned/fp_6.png
