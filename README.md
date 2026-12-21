@@ -4,7 +4,7 @@ Turns a floor plan image into an editable wall graph: a list of corner points an
 
 An image model (Gemini) redraws the plan as plain walls. Ordinary computer vision then traces that drawing into data. A small browser viewer shows the result and lets you fix it by hand.
 
-**Status: finished, no longer developed.** This was a learning project and a proof of concept. [Floor Map Maker](https://github.com/FlozzyDev/floor-map-maker) replaced it: there, Claude Code traces the plan itself, which is a better process and gives a complete map (doors, rooms, desks, furniture) where this one gives walls only. The code here still runs and the tests pass.
+**Status: finished, no longer developed.** This was a learning project and a proof of concept. [Floordy](https://github.com/FlozzyDev/Floordy) replaced it: there, Claude Code traces the plan itself, which is a better process and gives a complete map (doors, rooms, desks, furniture) where this one gives walls only. The code here still runs and the tests pass.
 
 ![Tracing a plan in the viewer, then fixing the walls by hand and saving](docs/images/viewer.gif)
 
@@ -24,9 +24,9 @@ It never traced a plan perfectly. The aim was to get most of the walls right, so
 
 The same plan through both projects:
 
-![The plan, this project's walls and Floor Map Maker's map](docs/images/tracer_vs_map_maker.png)
+![The plan, this project's walls and Floordy's map](docs/images/tracer_vs_map_maker.png)
 
-This project finds where the walls are and nothing else, and what it finds depends on an image model that sometimes fills in a doorway or invents a wall. [Floor Map Maker](https://github.com/FlozzyDev/floor-map-maker) has Claude Code read the picture and write the plan down as data, then checks and draws it with ordinary code. That gives rooms with names, doors, windows, every seat and the furniture, with no API key.
+This project finds where the walls are and nothing else, and what it finds depends on an image model that sometimes fills in a doorway or invents a wall. [Floordy](https://github.com/FlozzyDev/Floordy) has Claude Code read the picture and write the plan down as data, then checks and draws it with ordinary code. That gives rooms with names, doors, windows, every seat and the furniture, with no API key.
 
 ## How it works
 
@@ -114,7 +114,7 @@ The tests draw small floor plans in memory and never call the image model.
 Three example plans are in `plans/`, each with a saved cleaned drawing in `plans/cleaned/`:
 
 - `apartment` and `office` were drawn for this project by `plans/draw_plans.py`. They include the clutter a real plan has: doors with swing arcs, windows, furniture, room names and a dimension line.
-- `fp_6` is a rendered office plan, one of the demo floors Floor Map Maker uses for its examples.
+- `fp_6` is a rendered office plan, one of the demo floors Floordy uses for its examples.
 
 Anything else you put in `plans/` (your own pictures, saved walls) is ignored by git, so it stays on your machine.
 
